@@ -1,0 +1,12 @@
+manifest_version: 1
+name: pmscope-example
+display_name: "PM-SCOPE Example (Dummy)"
+version: 0.1.0
+description: "Phase 5 pilot module — returns fixture responses"
+build_context: ./
+sdk_version: ">=0.1,<0.2"
+entity_types: [username, email, domain, person, company, phone, ip]
+watchlist_severity: low
+chat_command: /example
+chat_usage: "/example <target>"
+chat_description: "Dummy module for contract testing"
