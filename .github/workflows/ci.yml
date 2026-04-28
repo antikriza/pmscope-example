@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: pip install -e ".[testing]"
+      - name: Lint
+        run: |
+          pip install ruff
+          ruff check src/ tests/
+      - name: Unit + contract tests (against ASGI app, no Docker)
+        run: pytest tests/ -v
+      - name: Validate manifest
+        run: |
+          python -c "import yaml; from pmscope.testing import assert_module_manifest_valid; assert_module_manifest_valid(yaml.safe_load(open('pmscope-module.yaml')))"
