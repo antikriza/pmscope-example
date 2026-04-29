@@ -13,8 +13,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install
-        run: pip install -e ".[testing]"
+      - name: Install pmscope-sdk from vendored wheel
+        run: pip install ./wheels/pmscope_sdk-0.1.0-py3-none-any.whl
+      - name: Install pmscope-example (no deps — sdk already installed)
+        run: pip install --no-deps -e .
+      - name: Install test extras
+        run: pip install pytest~=7.4.4 pytest-asyncio~=0.23.3 httpx~=0.26.0
       - name: Lint
         run: |
           pip install ruff
